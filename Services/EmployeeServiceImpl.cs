@@ -19,7 +19,12 @@ namespace CelebrationPortal.API.Services
             _logger = logger;
         }
 
-        // === LOGIN ===
+        /// <summary>
+        /// Validates user credentials and logs login attempt.
+        /// </summary>
+        /// <param name="username"></param>
+        /// <param name="password"></param>
+        /// <returns></returns>
         public async Task<Employee?> ValidateUserAsync(string username, string password)
         {
             var emp = await _db.Employees.FirstOrDefaultAsync(e => e.Username == username);
@@ -41,7 +46,11 @@ namespace CelebrationPortal.API.Services
             return emp;
         }
 
-        // === OTP VERIFY ===
+        /// <summary>
+        /// Verifies OTP for password reset.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> VerifyOtpAsync(OtpVerifyRequest req)
         {
             var emp = await _db.Employees.FirstOrDefaultAsync(e => e.Username == req.Username);
@@ -56,7 +65,11 @@ namespace CelebrationPortal.API.Services
             return false;
         }
 
-        // === SET PASSWORD ===
+        /// <summary>
+        /// Sets a new password for the employee after OTP verification.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> SetPasswordAsync(SetPasswordRequest req)
         {
             var emp = await _db.Employees.FirstOrDefaultAsync(e => e.Username == req.Username);
@@ -72,7 +85,12 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === SUBMIT DETAILS ===
+        /// <summary>
+        /// Submits employee details for the first time.
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> SubmitDetailsAsync(string empId, EmployeeDetailsDto req)
         {
             if (_db.EmployeeDetails.Any(e => e.EmpId == empId))
@@ -97,7 +115,11 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === GET PROFILE ===
+        /// <summary>
+        /// Gets employee profile details by username.
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
         public EmployeeDetails? GetProfile(string username)
         {
             var emp = _db.Employees.FirstOrDefault(e => e.Username == username);
@@ -106,12 +128,23 @@ namespace CelebrationPortal.API.Services
             return _db.EmployeeDetails.FirstOrDefault(d => d.EmpId == emp.EmpId);
         }
 
+        /// <summary>
+        /// Gets employee profile details by employee ID.
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <returns></returns>
         public EmployeeDetails? GetProfileByEmpId(string empId)
         {
             if (string.IsNullOrEmpty(empId)) return null;
             return _db.EmployeeDetails.FirstOrDefault(e => e.EmpId == empId);
         }
 
+        /// <summary>
+        /// Updates employee details.
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> UpdateDetailsAsync(string empId, EmployeeDetailsDto req)
         {
             var details = await _db.EmployeeDetails.FirstOrDefaultAsync(e => e.EmpId == empId);
@@ -129,7 +162,10 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === TODAY CELEBRATIONS ===
+        /// <summary>
+        /// Gets today's celebrations (birthdays and work anniversaries).
+        /// </summary>
+        /// <returns></returns>
         public List<CelebrationDto> GetTodayCelebrations()
         {
             var today = DateTime.Today;
@@ -163,7 +199,10 @@ namespace CelebrationPortal.API.Services
             return birthdays.Concat(anniversaries).ToList();
         }
 
-        // === UPCOMING CELEBRATIONS (Next 30 Days) ===
+        /// <summary>
+        /// Gets upcoming celebrations birthdays and work anniversaries within the next 30 days.
+        /// </summary>
+        /// <returns></returns>
         public List<CelebrationDto> GetUpcomingCelebrations()
         {
             var today = DateTime.Today;
@@ -208,7 +247,11 @@ namespace CelebrationPortal.API.Services
             return upcoming;
         }
 
-        // === DEPARTMENT WISE ===
+        /// <summary>
+        /// Filters celebrations by department and/or location.
+        /// </summary>
+        /// <param name="department"></param>
+        /// <returns></returns>
         public List<EmployeeDetails> GetEmployeesByDepartment(string department)
         {
             return _db.EmployeeDetails

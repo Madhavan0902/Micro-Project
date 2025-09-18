@@ -9,14 +9,14 @@ namespace CelebrationPortal.API.Models
         public int Id { get; set; }
 
         [Required]
-        [MaxLength(255)]
+        [MaxLength(10)]
         public string EmpId { get; set; } = string.Empty;
         [Required]
-        [MaxLength(100)]
+        [MaxLength(20)]
         public string Username { get; set; } = string.Empty;
 
         [Required]
-        [MaxLength(50)]
+        [MaxLength(10)]
         public string Role { get; set; } = string.Empty;
 
         public DateTime LoginTime { get; set; } = DateTime.Now;

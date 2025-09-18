@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CelebrationPortal.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f1ada931ac5b6a0426d85d3c30a019462d51169c")]
 [assembly: System.Reflection.AssemblyProductAttribute("CelebrationPortal.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CelebrationPortal.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

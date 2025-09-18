@@ -19,7 +19,11 @@ namespace CelebrationPortal.API.Services
             _logger = logger;
         }
 
-        // === HR LOGIN ===
+        /// <summary>
+        /// Validates HR login credentials and logs the login attempt.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public bool Login(HrLoginRequest req)
         {
             var hr = _db.HrAdmins
@@ -39,7 +43,10 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === PENDING APPROVALS ===
+        /// <summary>
+        /// Gets a list of employees with pending approvals.
+        /// </summary>
+        /// <returns></returns>
         public List<EmployeeDetails> GetPendingApprovals()
         {
             return _db.EmployeeDetails
@@ -47,7 +54,11 @@ namespace CelebrationPortal.API.Services
                      .ToList();
         }
 
-        // === APPROVE OR REJECT ===
+        /// <summary>
+        /// Approves or rejects an employee's details based on the HR approval request.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> ApproveOrRejectAsync(HrApprovalRequest req)
         {
             var emp = _db.EmployeeDetails.FirstOrDefault(e => e.EmpId == req.EmpId);
@@ -70,12 +81,20 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === TEMPLATES ===
+        /// <summary>
+        /// Gets all employees for HR, including their details.
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<GreetingTemplate>> GetTemplatesAsync()
         {
             return await Task.FromResult(_db.GreetingTemplates.ToList());
         }
 
+        /// <summary>
+        /// Adds a new greeting template to the database.
+        /// </summary>
+        /// <param name="template"></param>
+        /// <returns></returns>
         public async Task<GreetingTemplate?> AddTemplateAsync(GreetingTemplate template)
         {
             _db.GreetingTemplates.Add(template);
@@ -83,6 +102,12 @@ namespace CelebrationPortal.API.Services
             return template;
         }
 
+        /// <summary>
+        ///  Updates an existing greeting template by ID.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="template"></param>
+        /// <returns></returns>
         public async Task<GreetingTemplate?> UpdateTemplateAsync(int id, GreetingTemplate template)
         {
             var existing = _db.GreetingTemplates.FirstOrDefault(t => t.Id == id);
@@ -95,6 +120,11 @@ namespace CelebrationPortal.API.Services
             return existing;
         }
 
+        /// <summary>
+        /// Deletes a greeting template by ID.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<bool> DeleteTemplateAsync(int id)
         {
             var t = _db.GreetingTemplates.FirstOrDefault(x => x.Id == id);
@@ -105,7 +135,11 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === SEND GREETING ===
+        /// <summary>
+        /// Sends a greeting to an employee using a template or custom message.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<bool> SendGreetingAsync(SendGreetingRequest req)
         {
             var emp = await _db.EmployeeDetails
@@ -135,7 +169,10 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === UPCOMING CELEBRATIONS ===
+        /// <summary>
+        /// Gets today's celebrations (birthdays and work anniversaries).
+        /// </summary>
+        /// <returns></returns>
         public List<EmployeeDetails> GetUpcomingCelebrations()
         {
             var today = DateTime.Today;
@@ -144,7 +181,12 @@ namespace CelebrationPortal.API.Services
                      .ToList();
         }
 
-        // === FILTER CELEBRATIONS ===
+        /// <summary>
+        ///  Filters celebrations by department and/or location.
+        /// </summary>
+        /// <param name="department"></param>
+        /// <param name="location"></param>
+        /// <returns></returns>
         public List<EmployeeDetails> FilterCelebrations(string department, string location)
         {
             return _db.EmployeeDetails
@@ -152,7 +194,10 @@ namespace CelebrationPortal.API.Services
                      .ToList();
         }
 
-        // === MONTHLY REPORT ===
+        /// <summary>
+        /// Generates a monthly report of celebrations (birthdays and work anniversaries).
+        /// </summary>
+        /// <returns></returns>
         public List<object> GetMonthlyReport()
         {
             var today = DateTime.Today;
@@ -165,7 +210,7 @@ namespace CelebrationPortal.API.Services
                     e.EmpId,
                     e.Name,
                     e.Department,
-                    DateOfBirth = e.DateOfBirth,   // 👈 keep as DateTime
+                    DateOfBirth = e.DateOfBirth,   
                     DateOfJoining = e.DateOfJoining
                 })
                 .ToList();
@@ -182,7 +227,7 @@ namespace CelebrationPortal.API.Services
                         emp.Name,
                         emp.Department,
                         Occasion = "Birthday",
-                        Date = emp.DateOfBirth.ToString("yyyy-MM-dd") // 👈 Proper ISO format
+                        Date = emp.DateOfBirth.ToString("yyyy-MM-dd") 
                     });
                 }
 
@@ -202,7 +247,10 @@ namespace CelebrationPortal.API.Services
             return report;
         }
  
- 
+        /// <summary>
+        /// Gets all employees for HR, including their details.
+        /// </summary>
+        /// <returns></returns>
         public List<EmployeeDto> GetAllEmployees()
         {
             return _db.Employees
@@ -216,6 +264,11 @@ namespace CelebrationPortal.API.Services
                 }).ToList();
         }
 
+        /// <summary>
+        /// Gets a list of approved employees, optionally filtered by department.
+        /// </summary>
+        /// <param name="department"></param>
+        /// <returns></returns>
         public List<EmployeeDetails> GetApprovedEmployees(string? department = null)
         {
             var query = _db.EmployeeDetails
@@ -227,6 +280,11 @@ namespace CelebrationPortal.API.Services
             return query.ToList();
         }
 
+        /// <summary>
+        /// Gets a list of active employees, optionally filtered by department.
+        /// </summary>
+        /// <param name="department"></param>
+        /// <returns></returns>
         public List<EmployeeDetails> GetActiveEmployees(string? department = null)
         {
             var query = _db.Employees

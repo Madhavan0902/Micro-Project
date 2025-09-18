@@ -9,19 +9,19 @@ namespace CelebrationPortal.API.Models
         [Key]
         public int Id { get; set; }
 
-        [Required, MaxLength(255)]
+        [Required, MaxLength(10)]
         public string EmpId { get; set; } = string.Empty; 
 
-        [Required, MaxLength(200)]
+        [Required, MaxLength(20)]
         public string Name { get; set; } = string.Empty;
 
-        [Required, MaxLength(100)]
+        [Required, MaxLength(10)]
         public string Department { get; set; } = string.Empty;
 
-        [MaxLength(50)]
+        [MaxLength(10)]
         public string TeamNo { get; set; } = string.Empty;
 
-        [MaxLength(100)]
+        [MaxLength(10)]
         public string Location { get; set; } = string.Empty;
 
         [Required]
@@ -30,7 +30,7 @@ namespace CelebrationPortal.API.Models
         [Required]
         public DateTime DateOfJoining { get; set; }
 
-        [MaxLength(200)]
+        [MaxLength(20)]
         public string Email { get; set; } = string.Empty;
 
         public string Status { get; set; } = "Pending"; 

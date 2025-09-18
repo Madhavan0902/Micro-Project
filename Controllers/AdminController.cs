@@ -14,23 +14,27 @@ namespace CelebrationPortal.API.Controllers
     {
         private readonly IAdminService _adminService;
         private readonly JwtHelper _jwtHelper;
-        private readonly CelebrationDbContext _db;   // ✅ Add DbContext
+        private readonly CelebrationDbContext _db;   
  
         public AdminController(IAdminService adminService, JwtHelper jwtHelper, CelebrationDbContext db)
         {
             _adminService = adminService;
             _jwtHelper = jwtHelper;
-            _db = db;   // ✅ assign here
+            _db = db;   
         }
- 
-        // === LOGIN ===
+
+        /// <summary>
+        /// Admin login endpoint
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [HttpPost("login")]
         public IActionResult Login([FromBody] AdminLoginRequest req)
         {
             var success = _adminService.Login(req);
             if (!success) return Unauthorized("Invalid Admin credentials");
  
-            // ✅ save login log
+            // save login log
             _db.LoginLogs.Add(new LoginLog
             {
                 EmpId = "AD001",
@@ -50,7 +54,11 @@ namespace CelebrationPortal.API.Controllers
             });
         }
  
-        // === ADD EMPLOYEE ===
+        /// <summary>
+        /// Add a new employee
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Admin")]
         [HttpPost("add-employee")]
         public async Task<IActionResult> AddEmployee([FromBody] CreateEmployeeRequest req)
@@ -67,7 +75,11 @@ namespace CelebrationPortal.API.Controllers
             return Ok(employees);
         }
  
-        // === ACTIVATE ===
+        /// <summary>
+        /// Activate an employee
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Admin")]
         [HttpPut("activate/{empId}")]
         public async Task<IActionResult> Activate(string empId)
@@ -76,7 +88,11 @@ namespace CelebrationPortal.API.Controllers
             return result ? Ok("Employee activated") : NotFound("Employee not found");
         }
  
-        // === DEACTIVATE ===
+        /// <summary>
+        /// Deactivate an employee
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Admin")]
         [HttpPut("deactivate/{empId}")]
         public async Task<IActionResult> Deactivate(string empId)
@@ -85,7 +101,10 @@ namespace CelebrationPortal.API.Controllers
             return result ? Ok("Employee deactivated") : NotFound("Employee not found");
         }
  
-        // === LOGIN LOGS ===
+        /// <summary>
+        /// Get all employee details
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "Admin")]
         [HttpGet("login-logs")]
         public IActionResult GetLoginLogs()
@@ -94,8 +113,10 @@ namespace CelebrationPortal.API.Controllers
             return Ok(logs);
         }
 
-        // === USER ACTIVITIES ===
-        // === USER ACTIVITIES ===
+        /// <summary>
+        /// Get all user activities
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "Admin")]
         [HttpGet("activities")]
         public IActionResult GetUserActivities()

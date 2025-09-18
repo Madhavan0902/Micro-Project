@@ -21,7 +21,11 @@ namespace CelebrationPortal.API.Controllers
             _jwtHelper = jwtHelper;
         }
  
-        // === LOGIN ===
+        /// <summary>
+        /// Employee login endpoint
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] EmployeeLoginRequest request)
         {
@@ -38,7 +42,11 @@ namespace CelebrationPortal.API.Controllers
             });
         }
  
-        // === OTP VERIFY ===
+        /// <summary>
+        /// Request OTP for password reset
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [HttpPost("verify-otp")]
         public async Task<IActionResult> VerifyOtp([FromBody] OtpVerifyRequest request)
         {
@@ -46,7 +54,11 @@ namespace CelebrationPortal.API.Controllers
             return success ? Ok("OTP verified") : BadRequest("Invalid OTP");
         }
  
-        // === SET PASSWORD ===
+        /// <summary>
+        /// Set new password after OTP verification
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [HttpPost("set-password")]
         public async Task<IActionResult> SetPassword([FromBody] SetPasswordRequest request)
         {
@@ -54,7 +66,11 @@ namespace CelebrationPortal.API.Controllers
             return success ? Ok("Password set") : BadRequest("Mismatch or error");
         }
  
-        // === SUBMIT DETAILS ===
+        /// <summary>
+        /// Submit employee details for the first time
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpPost("submit-details")]
         public async Task<IActionResult> SubmitDetails([FromBody] EmployeeDetailsDto request)
@@ -66,7 +82,11 @@ namespace CelebrationPortal.API.Controllers
             return success ? Ok("Details submitted") : BadRequest("Already submitted");
         }
  
-        // === UPDATE DETAILS ===
+        /// <summary>
+        /// Update employee details
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpPut("update-details")]
         public async Task<IActionResult> UpdateDetails([FromBody] EmployeeDetailsDto request)
@@ -78,7 +98,10 @@ namespace CelebrationPortal.API.Controllers
             return success ? Ok("Details updated") : BadRequest("Error updating details");
         }
  
-        // === PROFILE ===
+        /// <summary>
+        /// Get employee profile by EmpId
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpGet("profile")]
         public IActionResult GetProfile()
@@ -90,7 +113,10 @@ namespace CelebrationPortal.API.Controllers
             return profile != null ? Ok(profile) : NotFound("Profile not found");
         }
  
-        // === CELEBRATIONS ===
+        /// <summary>
+        /// Get today's celebrations for the employee
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpGet("today-celebrations")]
         public IActionResult GetTodayCelebrations()
@@ -98,7 +124,11 @@ namespace CelebrationPortal.API.Controllers
             var celebrations = _employeeService.GetTodayCelebrations();
             return Ok(celebrations);
         }
- 
+
+        /// <summary>
+        /// / Get upcoming celebrations for the employee
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpGet("upcoming-celebrations")]
         public IActionResult GetUpcomingCelebrations()
@@ -106,7 +136,12 @@ namespace CelebrationPortal.API.Controllers
             var celebrations = _employeeService.GetUpcomingCelebrations();
             return Ok(celebrations);
         }
- 
+
+        /// <summary>
+        /// Get employees by department
+        /// </summary>
+        /// <param name="department"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee")]
         [HttpGet("by-department/{department}")]
         public IActionResult GetByDepartment(string department)

@@ -97,11 +97,12 @@ namespace CelebrationPortal.API.Services
 
             _logger.Log("ADMIN", "admin", "Admin", $"Added new employee", emp.EmpId, emp.EmpName);
 
-            string subject = "🎉 Welcome to Celebration Portal";
+            string subject = "🎉 Welcome to HappyDeskZ Portal";
             string body = $@"
                 Hi {emp.EmpName},<br><br>
                 Your account has been created.<br>
                 <b>Username:</b> {emp.Username}<br>
+                <b>EmpId:</b> {emp.EmpId}<br>
                 <b>OTP:</b> {otp}<br><br>
                 Use this OTP to set your password.<br><br>
                 Thanks,<br>

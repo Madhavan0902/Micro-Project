@@ -28,6 +28,11 @@ namespace CelebrationPortal.API.Controllers
 
         }
 
+        /// <summary>
+        /// Post a new wish
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee,HR,Admin")]
 
         [HttpPost("post")]
@@ -41,6 +46,11 @@ namespace CelebrationPortal.API.Controllers
             return Ok(wish);
 
         }
+        /// <summary>
+        /// Get all wishes for a specific employee
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <returns></returns>
 
         [Authorize(Roles = "Employee,HR,Admin")]
 
@@ -56,6 +66,12 @@ namespace CelebrationPortal.API.Controllers
 
         }
 
+        /// <summary>
+        ///  Update an existing wish
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="newMessage"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee,HR,Admin")]
 
         [HttpPut("update/{id}")]
@@ -69,6 +85,11 @@ namespace CelebrationPortal.API.Controllers
             return updated != null ? Ok(updated) : NotFound();
 
         }
+        /// <summary>
+        /// Delete a wish by ID
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
 
         [Authorize(Roles = "Employee,HR,Admin")]
 
@@ -84,7 +105,11 @@ namespace CelebrationPortal.API.Controllers
 
         }
 
-        // === Replies ===
+        /// <summary>
+        /// Add a reply to a wish
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
 
         [Authorize(Roles = "Employee,HR,Admin")]
 
@@ -99,6 +124,12 @@ namespace CelebrationPortal.API.Controllers
             return Ok(reply);
 
         }
+        /// <summary>
+        /// Update an existing reply
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="newMessage"></param>
+        /// <returns></returns>
 
         [Authorize(Roles = "Employee,HR,Admin")]
 
@@ -114,6 +145,11 @@ namespace CelebrationPortal.API.Controllers
 
         }
 
+        /// <summary>
+        /// Delete a reply by ID
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee,HR,Admin")]
 
         [HttpDelete("reply/delete/{id}")]
@@ -128,6 +164,11 @@ namespace CelebrationPortal.API.Controllers
 
         }
 
+        /// <summary>
+        /// Get all replies for a specific wish
+        /// </summary>
+        /// <param name="wishId"></param>
+        /// <returns></returns>
         [Authorize(Roles = "Employee,HR,Admin")]
 
         [HttpGet("replies/{wishId}")]

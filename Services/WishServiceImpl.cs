@@ -19,7 +19,11 @@ namespace CelebrationPortal.API.Services
             _logger = logger;
         }
 
-        // === POST WISH ===
+        /// <summary>
+        /// Posts a new wish for an employee.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<Wish> PostWishAsync(WishRequest req)
         {
             var wish = new Wish
@@ -34,7 +38,7 @@ namespace CelebrationPortal.API.Services
             _db.Wishes.Add(wish);
             await _db.SaveChangesAsync();
 
-            // 🎉 Send Mail to celebrant
+            
             var celebrant = await _db.EmployeeDetails
                 .Include(e => e.Employee)
                 .FirstOrDefaultAsync(e => e.EmpId == req.RecipientEmpId);
@@ -53,7 +57,11 @@ namespace CelebrationPortal.API.Services
             return wish;
         }
 
-        // === GET WISHES FOR A USER ===
+        /// <summary>
+        /// Gets all wishes for a specific employee.
+        /// </summary>
+        /// <param name="empId"></param>
+        /// <returns></returns>
         public async Task<List<object>> GetWishesForUserAsync(string empId)
         {
             var wishes = await _db.Wishes
@@ -82,7 +90,12 @@ namespace CelebrationPortal.API.Services
             }).ToList<object>();
         }
 
-        // === UPDATE WISH ===
+        /// <summary>
+        /// Updates an existing wish.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="newMessage"></param>
+        /// <returns></returns>
         public async Task<Wish?> UpdateWishAsync(int id, string newMessage)
         {
             var wish = await _db.Wishes.FindAsync(id);
@@ -97,7 +110,11 @@ namespace CelebrationPortal.API.Services
             return wish;
         }
 
-        // === DELETE WISH ===
+        /// <summary>
+        /// Deletes a wish and all its replies.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<bool> DeleteWishAsync(int id)
         {
             var wish = await _db.Wishes.Include(w => w.Replies)
@@ -114,7 +131,11 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === ADD REPLY ===
+        /// <summary>
+        /// Adds a reply to a wish.
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         public async Task<Reply> AddReplyAsync(ReplyRequest req)
         {
             var reply = new Reply
@@ -128,7 +149,7 @@ namespace CelebrationPortal.API.Services
             _db.Replies.Add(reply);
             await _db.SaveChangesAsync();
 
-            // 🎉 Notify celebrant
+            //  Notify celebrant
             var wish = await _db.Wishes.FirstOrDefaultAsync(w => w.Id == req.WishId);
             if (wish != null)
             {
@@ -149,7 +170,12 @@ namespace CelebrationPortal.API.Services
             return reply;
         }
 
-        // === UPDATE REPLY ===
+        /// <summary>
+        /// Updates an existing reply.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="newMessage"></param>
+        /// <returns></returns>
         public async Task<Reply?> UpdateReplyAsync(int id, string newMessage)
         {
             var reply = await _db.Replies.FindAsync(id);
@@ -164,7 +190,11 @@ namespace CelebrationPortal.API.Services
             return reply;
         }
 
-        // === DELETE REPLY ===
+        /// <summary>
+        /// Deletes a reply by ID.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<bool> DeleteReplyAsync(int id)
         {
             var reply = await _db.Replies.FindAsync(id);
@@ -179,7 +209,11 @@ namespace CelebrationPortal.API.Services
             return true;
         }
 
-        // === GET REPLIES FOR A WISH ===
+        /// <summary>
+        /// Gets all replies for a specific wish.
+        /// </summary>
+        /// <param name="wishId"></param>
+        /// <returns></returns>
         public async Task<List<Reply>> GetRepliesForWishAsync(int wishId)
         {
             return await _db.Replies
@@ -188,7 +222,10 @@ namespace CelebrationPortal.API.Services
                 .ToListAsync();
         }
 
-        // === DAILY AUTO MAIL (7 AM) ===
+        /// <summary>
+        /// Sends daily celebration emails for birthdays and work anniversaries.
+        /// </summary>
+        /// <returns></returns>
         public async Task SendDailyCelebrationMailsAsync()
         {
             var today = DateTime.Today;

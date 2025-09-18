@@ -2,7 +2,7 @@ namespace CelebrationPortal.API.DTOs
 {
     public class EmployeeDetailsDto
     {
-        public string EmpId { get; set; } = string.Empty;   // 🔑 Needed to map with Employee
+        public string EmpId { get; set; } = string.Empty;   
 
         public string Name { get; set; } = string.Empty;
 
@@ -18,8 +18,7 @@ namespace CelebrationPortal.API.DTOs
 
         public string Email { get; set; } = string.Empty;
 
-        // ✅ New fields for approval tracking
-        public string Status { get; set; } = "Pending";     // Pending / Approved / Rejected
-        public bool IsVerifiedByHR { get; set; } = false;   // HR verification
+        public string Status { get; set; } = "Pending";     
+        public bool IsVerifiedByHR { get; set; } = false;   
     }
 }

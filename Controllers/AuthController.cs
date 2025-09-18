@@ -26,6 +26,11 @@ namespace CelebrationPortal.API.Controllers
             _jwtHelper = jwtHelper;
         }
 
+        /// <summary>
+        /// User login endpoint
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest req)
         {

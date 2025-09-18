@@ -18,13 +18,13 @@ namespace CelebrationPortal.API.Helpers
  
         public string GenerateToken(string username, string role, string empId)
         {
-            // 🔑 Secret Key from appsettings.json
+            
             var key = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(_config["Jwt:Key"])
             );
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
  
-            // ✅ Claims → info stored inside token
+            
             var claims = new[]
             {
                 new Claim(ClaimTypes.Name, username),   // username
@@ -32,7 +32,7 @@ namespace CelebrationPortal.API.Helpers
                 new Claim("EmpId", empId)               // custom claim for empId
             };
  
-            // ✅ Token creation
+            
             var token = new JwtSecurityToken(
                 issuer: _config["Jwt:Issuer"],
                 audience: _config["Jwt:Audience"],

@@ -20,7 +20,11 @@ namespace CelebrationPortal.API.Controllers
             _jwtHelper = jwtHelper;
         }
 
-        // === LOGIN ===
+        /// <summary>
+        /// HR login endpoint
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [HttpPost("login")]
         public IActionResult Login([FromBody] HrLoginRequest req)
         {
@@ -37,7 +41,10 @@ namespace CelebrationPortal.API.Controllers
             });
         }
 
-        // === PENDING APPROVALS ===
+        /// <summary>
+        /// Get pending approvals for HR
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("pending")]
         public IActionResult GetPendingApprovals()
@@ -46,7 +53,11 @@ namespace CelebrationPortal.API.Controllers
             return Ok(list);
         }
 
-        // ✅ ADD THIS → APPROVE / REJECT
+        /// <summary>
+        /// Approve or reject employee details
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpPost("approve-reject")]
         public async Task<IActionResult> ApproveOrReject([FromBody] HrApprovalRequest req)
@@ -55,7 +66,10 @@ namespace CelebrationPortal.API.Controllers
             return result ? Ok($"Employee {req.EmpId} {req.Action}") : NotFound("Employee not found");
         }
 
-        // === EMPLOYEES ===
+        /// <summary>
+        /// Get all employees for HR
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("employees")]
         public IActionResult GetAllEmployeesForHR()
@@ -64,6 +78,10 @@ namespace CelebrationPortal.API.Controllers
             return Ok(employees);
         }
 
+        /// <summary>
+        /// Get active employees for HR
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("employees/active")]
         public IActionResult GetActiveEmployees()
@@ -72,6 +90,11 @@ namespace CelebrationPortal.API.Controllers
             return Ok(employees);
         }
 
+        /// <summary>
+        /// Get approved employees by department
+        /// </summary>
+        /// <param name="department"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("employees/approved")]
         public IActionResult GetApprovedEmployees([FromQuery] string? department)
@@ -80,7 +103,10 @@ namespace CelebrationPortal.API.Controllers
             return Ok(employees);
         }
 
-        // === TEMPLATE MGMT ===
+        /// <summary>
+        /// Get all greeting templates for HR
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("templates")]
         public async Task<IActionResult> GetTemplates()
@@ -89,6 +115,11 @@ namespace CelebrationPortal.API.Controllers
             return Ok(list);
         }
 
+        /// <summary>
+        /// Add a new greeting template
+        /// </summary>
+        /// <param name="template"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpPost("templates")]
         public async Task<IActionResult> AddTemplate([FromBody] GreetingTemplate template)
@@ -96,7 +127,13 @@ namespace CelebrationPortal.API.Controllers
             var result = await _hrService.AddTemplateAsync(template);
             return Ok(result);
         }
-
+        
+        /// <summary>
+        /// Update an existing greeting template
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="template"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpPut("templates/{id}")]
         public async Task<IActionResult> UpdateTemplate(int id, [FromBody] GreetingTemplate template)
@@ -105,6 +142,11 @@ namespace CelebrationPortal.API.Controllers
             return result != null ? Ok(result) : NotFound("Template not found");
         }
 
+        /// <summary>
+        /// Delete a greeting template
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpDelete("templates/{id}")]
         public async Task<IActionResult> DeleteTemplate(int id)
@@ -113,7 +155,11 @@ namespace CelebrationPortal.API.Controllers
             return result ? Ok("Template deleted") : NotFound("Template not found");
         }
 
-        // === SEND GREETING ===
+        /// <summary>
+        /// Send a greeting to an employee
+        /// </summary>
+        /// <param name="req"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpPost("send-greeting")]
         public async Task<IActionResult> SendGreeting([FromBody] SendGreetingRequest req)
@@ -122,7 +168,10 @@ namespace CelebrationPortal.API.Controllers
             return result ? Ok("Greeting sent") : BadRequest("Error sending greeting");
         }
 
-        // === REPORTS ===
+        /// <summary>
+        /// Get today's celebrations for HR
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("upcoming-celebrations")]
         public IActionResult GetUpcomingCelebrations()
@@ -131,6 +180,12 @@ namespace CelebrationPortal.API.Controllers
             return Ok(list);
         }
 
+        /// <summary>
+        /// Filter celebrations by department and location
+        /// </summary>
+        /// <param name="department"></param>
+        /// <param name="location"></param>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("filter")]
         public IActionResult FilterCelebrations([FromQuery] string department, [FromQuery] string location)
@@ -139,6 +194,10 @@ namespace CelebrationPortal.API.Controllers
             return Ok(list);
         }
 
+        /// <summary>
+        /// Get monthly report of celebrations
+        /// </summary>
+        /// <returns></returns>
         [Authorize(Roles = "HR")]
         [HttpGet("reports/monthly")]
         public IActionResult GetMonthlyReport()

@@ -1,0 +1,6 @@
+@CelebrationPortal.API_HostAddress = http://localhost:5270
+
+GET {{CelebrationPortal.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
